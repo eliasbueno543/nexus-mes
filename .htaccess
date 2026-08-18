@@ -1,0 +1,24 @@
+# NEXUS MES - regras de segurança do Apache
+# (se usar Nginx, veja o bloco equivalente em docs/INSTALACAO.md)
+
+# nunca servir o .env
+<FilesMatch "^\.env">
+  Require all denied
+</FilesMatch>
+
+# bloqueia acesso direto às pastas internas via URL
+RewriteEngine On
+RewriteRule ^(config|includes|db|scripts)/ - [F,L]
+
+# esconde arquivos de configuração do PHP nas pastas de upload
+<Directory "uploads">
+  php_flag engine off
+  AddType text/plain .php .php3 .phtml .pht
+</Directory>
+
+# cabeçalhos de segurança básicos
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

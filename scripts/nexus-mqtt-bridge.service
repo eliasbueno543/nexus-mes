@@ -1,0 +1,17 @@
+[Unit]
+Description=NEXUS MES - Bridge MQTT para HTTP
+After=network-online.target mosquitto.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/nexus-mes
+ExecStart=/var/www/nexus-mes/scripts/mqtt_bridge.sh
+Restart=always
+RestartSec=5
+StandardOutput=append:/var/log/nexus-mes-mqtt-bridge.log
+StandardError=append:/var/log/nexus-mes-mqtt-bridge.log
+
+[Install]
+WantedBy=multi-user.target

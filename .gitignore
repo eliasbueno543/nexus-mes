@@ -1,0 +1,21 @@
+# segredos - nunca versionar
+.env
+firmware/**/config.h
+
+# dependências (se algum dia adicionar Composer)
+vendor/
+node_modules/
+
+# uploads de usuário (fotos de comprovante, avatares)
+uploads/comprovantes/*
+uploads/fotos_entrega/*
+uploads/avatars/*
+!uploads/comprovantes/.gitkeep
+!uploads/fotos_entrega/.gitkeep
+!uploads/avatars/.gitkeep
+
+# logs
+*.log
+
+# arquivos de sistema
+.DS_Store

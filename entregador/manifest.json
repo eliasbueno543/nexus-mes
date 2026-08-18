@@ -1,0 +1,16 @@
+{
+  "name": "NEXUS Entregas",
+  "short_name": "NEXUS Entregas",
+  "description": "App do entregador — rota do dia, GPS e comprovantes de entrega",
+  "start_url": "/entregador/app.php",
+  "scope": "/entregador/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D1117",
+  "theme_color": "#0D1117",
+  "icons": [
+    { "src": "/entregador/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/entregador/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/entregador/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

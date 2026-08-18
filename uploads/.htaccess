@@ -1,0 +1,5 @@
+# impede que qualquer arquivo enviado por usuário seja executado como PHP
+php_flag engine off
+<FilesMatch "\.(php|phtml|php3|php4|php5|pht)$">
+  Require all denied
+</FilesMatch>
